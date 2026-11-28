@@ -6,7 +6,7 @@
 |---|---|
 | **Nama Lengkap** | Ramdania Syafitriani |
 | **NIM** | 20240140205 |
-| **Kelas** | _(isi kelas)_ |
+| **Kelas** | _A)_ |
 | **Mata Kuliah** | Pemrograman Aplikasi Mobile (PAM) |
 | **Program Studi** | Teknologi Informasi, Fakultas Teknik, UMY |
 
