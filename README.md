@@ -6,7 +6,7 @@
 |---|---|
 | **Nama Lengkap** | Ramdania Syafitriani |
 | **NIM** | 20240140205 |
-| **Kelas** | _A)_ |
+| **Kelas** | _A_ |
 | **Mata Kuliah** | Pemrograman Aplikasi Mobile (PAM) |
 | **Program Studi** | Teknologi Informasi, Fakultas Teknik, UMY |
 
@@ -24,11 +24,7 @@ LabInventory adalah aplikasi Android untuk mendigitalisasi pengelolaan inventari
 - **Backend & Data:** REST API + basis data relasional (MySQL/PostgreSQL), File Storage untuk foto bukti kondisi alat
 - **5 Entitas Utama:** Users, LabCategories, Equipments, Borrowings, Notifications (CRUDS)
 
-## 3. Dokumen Proyek
-
-- 📄 [Software Requirement Specification (SRS) v0.1](docs/SRS_LabInventory_v0.1.pdf)
-
-## 4. Progress Mingguan (Weekly Progress)
+## 3. Progress Mingguan (Weekly Progress)
 
 ### 📅 Minggu ke-1
 
