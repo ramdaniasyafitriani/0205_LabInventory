@@ -6,7 +6,7 @@
 |---|---|
 | **Nama Lengkap** | Ramdania Syafitriani |
 | **NIM** | 20240140205 |
-| **Kelas** | _A_ |
+| **Kelas** | A |
 | **Mata Kuliah** | Pemrograman Aplikasi Mobile (PAM) |
 | **Program Studi** | Teknologi Informasi, Fakultas Teknik, UMY |
 
@@ -51,4 +51,12 @@ Belum ada progres.
   - **Bab 6 (Other Requirements):** ERD dan kamus data 5 entitas (Users, LabCategories, Equipments, Borrowings, Notifications).
   - **Appendix:** glosarium, Use Case Diagram, Activity Diagram (login & pemisahan dashboard, alur notifikasi), Sequence Diagram (pengajuan pinjam & unggah foto bukti), Diagram Arsitektur Sistem, serta daftar isu & rencana pengembangan (QR Code scanner, push notification FCM, pengingat WhatsApp/Email, mode offline Room).
 - **Output:** Dokumen SRS LabInventory v0.1 lengkap (Bab 1–6 + Appendix A–C).
+- **Status:** Selesai.
+
+### 📅 Minggu ke-4
+
+**Sabtu, 5 Desember 2026**
+
+- **Aktivitas:** Revisi dokumen Software Requirement Specification (SRS) LabInventory: perbaikan dan penyempurnaan isi dokumen (Bab 1–6 dan Appendix) agar sesuai dengan rancangan sistem terkini serta ketentuan penulisan SRS.
+- **Output:** Dokumen SRS LabInventory hasil revisi (v0.2).
 - **Status:** Selesai.
