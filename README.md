@@ -55,8 +55,28 @@ Belum ada progres.
 
 ### 📅 Minggu ke-4
 
+
 **Sabtu, 5 Desember 2026**
 
 - **Aktivitas:** Revisi dokumen Software Requirement Specification (SRS) LabInventory: perbaikan dan penyempurnaan isi dokumen (Bab 1–6 dan Appendix) agar sesuai dengan rancangan sistem terkini serta ketentuan penulisan SRS.
 - **Output:** Dokumen SRS LabInventory hasil revisi (v0.2).
 - **Status:** Selesai.
+
+### 📅 Minggu ke-5
+
+**Jumat, 11 Desember 2026**
+
+- **Aktivitas:** Memulai pengembangan **backend REST API** LabInventory (repository `LabInventory-backend`, branch `backend`) dengan struktur berlapis di folder `src/`:
+  - **Config:** koneksi basis data (`db.js`) dan konfigurasi JWT (`jwt.js`).
+  - **Models:** `userModel`, `categoryModel`, `equipmentModel`, `borrowingModel`, dan `notificationModel` sesuai 5 entitas pada SRS.
+  - **Controllers:** `authController`, `categoryController`, `equipmentController`, `borrowingController`, dan `notificationController`.
+  - **Routes:** `authRoutes`, `categoryRoutes`, `equipmentRoutes`, `borrowingRoutes`, dan `notificationRoutes`.
+  - **Middlewares:** `authMiddleware` (verifikasi JWT), `rbacMiddleware` (otorisasi berbasis peran Mahasiswa/Admin), dan `uploadMiddleware` (unggah foto bukti kondisi alat).
+  - **Services:** lapisan logika bisnis: `authService`, `categoryService`, `equipmentService`, `borrowingService`, dan `notificationService`.
+  - **Utils:** `validationHelper` untuk validasi input.
+  - **Entry point & pendukung:** `app.js` (inisialisasi server), folder `uploads/` (penyimpanan foto bukti), `seed.js` (data awal), konfigurasi `.env`, dan `package.json`.
+- **Output:** Kerangka backend REST API lengkap (config, models, controllers, routes, middlewares, services, utils, seeder).
+- **Status:** Dalam pengerjaan.
+
+
+
