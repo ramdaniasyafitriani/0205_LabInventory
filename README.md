@@ -75,8 +75,14 @@ Belum ada progres.
   - **Services:** lapisan logika bisnis: `authService`, `categoryService`, `equipmentService`, `borrowingService`, dan `notificationService`.
   - **Utils:** `validationHelper` untuk validasi input.
   - **Entry point & pendukung:** `app.js` (inisialisasi server), folder `uploads/` (penyimpanan foto bukti), `seed.js` (data awal), konfigurasi `.env`, dan `package.json`.
-- **Output:** Kerangka backend REST API lengkap (config, models, controllers, routes, middlewares, services, utils, seeder).
-- **Status:** Dalam pengerjaan.
-
+- **Aktivitas (Android):** Setup proyek aplikasi Android LabInventory di Android Studio dan konfigurasi dependensi pada `build.gradle.kts` (module `:app`) serta version catalog `gradle/libs.versions.toml`:
+  - **UI:** Jetpack Compose (UI, Graphics, Tooling Preview), Material 3, dan Material Icons Extended.
+  - **Arsitektur & navigasi:** Navigation Compose dan Lifecycle ViewModel Compose (MVVM).
+  - **Penyimpanan sesi:** Preferences DataStore untuk menyimpan sesi dan token JWT (tanpa Room).
+  - **Jaringan:** Retrofit 2 dengan konverter Gson, OkHttp, dan logging interceptor.
+  - **Gambar:** Coil Compose untuk menampilkan gambar alat dan foto bukti kondisi fisik.
+  - Commit: "Menambahkan gradle/libs.versions.toml dengan konfigurasi versi dependencies dan plugins".
+- **Output:** Kerangka backend REST API lengkap (config, models, controllers, routes, middlewares, services, utils, seeder) dan setup awal proyek Android beserta dependensinya.
+- **Status:** Backend REST API selesai; aplikasi Android dalam pengerjaan.
 
 
