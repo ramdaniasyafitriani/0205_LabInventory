@@ -95,9 +95,4 @@ Belum ada progres.
 
 - **Aktivitas:** Memisahkan repository menjadi dua: `0205_LabInventory` (aplikasi Android) dan `0205_API_LabInventory` (backend REST API), lalu mengunggah kode backend ke repository API.
 - **Output:** Dua repository terpisah (mobile dan API).
-
-**Sabtu, 12 Desember 2026**
-
-- **Aktivitas:** Memisahkan repository menjadi dua: `0205_LabInventory` (aplikasi Android) dan `0205_API_LabInventory` (backend REST API), lalu mengunggah kode backend ke repository API.
-- **Output:** Dua repository terpisah (mobile dan API).
 - **Status:** Selesai.
