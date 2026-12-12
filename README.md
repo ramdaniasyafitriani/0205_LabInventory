@@ -66,23 +66,19 @@ Belum ada progres.
 
 **Jumat, 11 Desember 2026**
 
-- **Aktivitas:** Memulai pengembangan **backend REST API** LabInventory (repository `LabInventory-backend`, branch `backend`) dengan struktur berlapis di folder `src/`:
-  - **Config:** koneksi basis data (`db.js`) dan konfigurasi JWT (`jwt.js`).
-  - **Models:** `userModel`, `categoryModel`, `equipmentModel`, `borrowingModel`, dan `notificationModel` sesuai 5 entitas pada SRS.
-  - **Controllers:** `authController`, `categoryController`, `equipmentController`, `borrowingController`, dan `notificationController`.
-  - **Routes:** `authRoutes`, `categoryRoutes`, `equipmentRoutes`, `borrowingRoutes`, dan `notificationRoutes`.
-  - **Middlewares:** `authMiddleware` (verifikasi JWT), `rbacMiddleware` (otorisasi berbasis peran Mahasiswa/Admin), dan `uploadMiddleware` (unggah foto bukti kondisi alat).
-  - **Services:** lapisan logika bisnis: `authService`, `categoryService`, `equipmentService`, `borrowingService`, dan `notificationService`.
-  - **Utils:** `validationHelper` untuk validasi input.
-  - **Entry point & pendukung:** `app.js` (inisialisasi server), folder `uploads/` (penyimpanan foto bukti), `seed.js` (data awal), konfigurasi `.env`, dan `package.json`.
-- **Aktivitas (Android):** Setup proyek aplikasi Android LabInventory di Android Studio dan konfigurasi dependensi pada `build.gradle.kts` (module `:app`) serta version catalog `gradle/libs.versions.toml`:
+- **Aktivitas (Backend):** Pengembangan REST API LabInventory (Node.js) mencakup config, models, controllers, routes, middlewares (JWT, RBAC, upload), services, dan seeder. Rincian lengkap ada di repository backend: [`0205_API_LabInventory`](https://github.com/ramdaniasyafitriani/0205_API_LabInventory).
+- **Aktivitas (Android):** Setup proyek aplikasi Android di Android Studio dan konfigurasi dependensi pada `build.gradle.kts` (module `:app`) serta version catalog `gradle/libs.versions.toml`:
   - **UI:** Jetpack Compose (UI, Graphics, Tooling Preview), Material 3, dan Material Icons Extended.
   - **Arsitektur & navigasi:** Navigation Compose dan Lifecycle ViewModel Compose (MVVM).
   - **Penyimpanan sesi:** Preferences DataStore untuk menyimpan sesi dan token JWT (tanpa Room).
   - **Jaringan:** Retrofit 2 dengan konverter Gson, OkHttp, dan logging interceptor.
   - **Gambar:** Coil Compose untuk menampilkan gambar alat dan foto bukti kondisi fisik.
   - Commit: "Menambahkan gradle/libs.versions.toml dengan konfigurasi versi dependencies dan plugins".
-- **Output:** Kerangka backend REST API lengkap (config, models, controllers, routes, middlewares, services, utils, seeder) dan setup awal proyek Android beserta dependensinya.
+- **Output:** Backend REST API (repository terpisah) dan setup awal proyek Android beserta dependensinya.
 - **Status:** Backend REST API selesai; aplikasi Android dalam pengerjaan.
 
+**Sabtu, 12 Desember 2026**
 
+- **Aktivitas:** Memisahkan repository menjadi dua: `0205_LabInventory` (aplikasi Android) dan `0205_API_LabInventory` (backend REST API), lalu mengunggah kode backend ke repository API.
+- **Output:** Dua repository terpisah (mobile dan API).
+- **Status:** Selesai.
