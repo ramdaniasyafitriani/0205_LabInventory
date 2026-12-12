@@ -16,15 +16,30 @@
 
 LabInventory adalah aplikasi Android untuk mendigitalisasi pengelolaan inventaris dan peminjaman alat laboratorium kampus. Aplikasi menghubungkan **Mahasiswa** (peminjam) dan **Admin/Asisten Lab** (pengelola) dalam satu alur: pengajuan pinjam → verifikasi → serah terima dengan foto bukti kondisi → pengembalian, dilengkapi notifikasi dan pengingat jatuh tempo.
 
-## 2. Teknologi yang Digunakan
+## 2. Repository Proyek
+
+Proyek ini dibagi menjadi dua repository:
+
+| Komponen | Repository | Keterangan |
+|---|---|---|
+| **Mobile (Android)** | [`0205_LabInventory`](https://github.com/ramdaniasyafitriani/0205_LabInventory) | Repository ini: aplikasi Android (Kotlin, Jetpack Compose) |
+| **Backend (REST API)** | [`0205_API_LabInventory`](https://github.com/ramdaniasyafitriani/0205_API_LabInventory) | REST API, autentikasi JWT, dan basis data |
+
+## 3. Teknologi yang Digunakan
 
 - **Klien Android:** Kotlin, Jetpack Compose (Material 3), MVVM + Repository Pattern, Navigation Compose
-- **Jaringan:** Retrofit 2, OkHttp 3, Coil
-- **Autentikasi:** JWT (Access Token & Refresh Token) + Role-Based Authorization, disimpan di Preferences DataStore
-- **Backend & Data:** REST API + basis data relasional (MySQL/PostgreSQL), File Storage untuk foto bukti kondisi alat
+- **Jaringan:** Retrofit 2 (konverter Gson), OkHttp 3 + logging interceptor
+- **Gambar:** Coil Compose (foto alat dan foto bukti kondisi fisik)
+- **Autentikasi:** JWT (Access Token & Refresh Token) + Role-Based Authorization, disimpan di Preferences DataStore (tanpa Room)
+- **Backend & Data:** REST API (repository `0205_API_LabInventory`) + basis data relasional (MySQL/PostgreSQL), File Storage untuk foto bukti kondisi alat
 - **5 Entitas Utama:** Users, LabCategories, Equipments, Borrowings, Notifications (CRUDS)
 
-## 3. Progress Mingguan (Weekly Progress)
+## 4. Dokumen Proyek
+
+- 📄 [SRS LabInventory v0.1 (versi awal)](docs/SRS_LabInventory_v0.1.pdf)
+- 📄 [SRS LabInventory v0.2 (revisi, versi terbaru)](docs/SRS_LabInventory_v0.2.pdf)
+
+## 5. Progress Mingguan (Weekly Progress)
 
 ### 📅 Minggu ke-1
 
@@ -55,7 +70,6 @@ Belum ada progres.
 
 ### 📅 Minggu ke-4
 
-
 **Sabtu, 5 Desember 2026**
 
 - **Aktivitas:** Revisi dokumen Software Requirement Specification (SRS) LabInventory: perbaikan dan penyempurnaan isi dokumen (Bab 1–6 dan Appendix) agar sesuai dengan rancangan sistem terkini serta ketentuan penulisan SRS.
@@ -76,6 +90,11 @@ Belum ada progres.
   - Commit: "Menambahkan gradle/libs.versions.toml dengan konfigurasi versi dependencies dan plugins".
 - **Output:** Backend REST API (repository terpisah) dan setup awal proyek Android beserta dependensinya.
 - **Status:** Backend REST API selesai; aplikasi Android dalam pengerjaan.
+
+**Sabtu, 12 Desember 2026**
+
+- **Aktivitas:** Memisahkan repository menjadi dua: `0205_LabInventory` (aplikasi Android) dan `0205_API_LabInventory` (backend REST API), lalu mengunggah kode backend ke repository API.
+- **Output:** Dua repository terpisah (mobile dan API).
 
 **Sabtu, 12 Desember 2026**
 
