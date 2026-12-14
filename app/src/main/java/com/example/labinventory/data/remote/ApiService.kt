@@ -52,3 +52,43 @@ interface ApiService {
 
     @DELETE("categories/{id}")
     suspend fun deleteCategory(@Path("id") id: Int): ApiResponse<Any?>
+
+    // --- Equipments ---
+    @GET("equipments")
+    suspend fun getEquipments(
+        @Query("search") search: String? = null,
+        @Query("category_id") categoryId: Int? = null
+    ): ApiResponse<List<EquipmentDto>>
+
+    @GET("equipments/{id}")
+    suspend fun getEquipmentDetail(@Path("id") id: Int): ApiResponse<EquipmentDto>
+
+    @Multipart
+    @POST("equipments")
+    suspend fun createEquipment(
+        @Part("category_id") categoryId: RequestBody,
+        @Part("name") name: RequestBody,
+        @Part("serial_number") serialNumber: RequestBody?,
+        @Part("description") description: RequestBody?,
+        @Part("total_stock") totalStock: RequestBody,
+        @Part("available_stock") availableStock: RequestBody?,
+        @Part("condition") condition: RequestBody,
+        @Part photo: MultipartBody.Part? = null
+    ): ApiResponse<EquipmentDto>
+
+    @Multipart
+    @PUT("equipments/{id}")
+    suspend fun updateEquipment(
+        @Path("id") id: Int,
+        @Part("category_id") categoryId: RequestBody?,
+        @Part("name") name: RequestBody?,
+        @Part("serial_number") serialNumber: RequestBody?,
+        @Part("description") description: RequestBody?,
+        @Part("total_stock") totalStock: RequestBody?,
+        @Part("available_stock") availableStock: RequestBody?,
+        @Part("condition") condition: RequestBody?,
+        @Part photo: MultipartBody.Part? = null
+    ): ApiResponse<EquipmentDto>
+
+    @DELETE("equipments/{id}")
+    suspend fun deleteEquipment(@Path("id") id: Int): ApiResponse<Any?>
