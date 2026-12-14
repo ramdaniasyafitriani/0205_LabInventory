@@ -21,4 +21,7 @@ data class UserSession(
     val nim: String? = null,
     val email: String? = null,
     val role: String? = null
-)
+) {
+    val isLoggedIn: Boolean get() = !accessToken.isNullOrBlank()
+    val isAdmin: Boolean get() = role.equals("Admin", ignoreCase = true)
+}
