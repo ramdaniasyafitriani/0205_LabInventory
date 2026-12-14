@@ -25,3 +25,27 @@ data class UserSession(
     val isLoggedIn: Boolean get() = !accessToken.isNullOrBlank()
     val isAdmin: Boolean get() = role.equals("Admin", ignoreCase = true)
 }
+
+class TokenDataStore(private val context: Context) {
+
+    companion object {
+        private val KEY_ACCESS_TOKEN = stringPreferencesKey("access_token")
+        private val KEY_REFRESH_TOKEN = stringPreferencesKey("refresh_token")
+        private val KEY_USER_ID = intPreferencesKey("user_id")
+        private val KEY_USER_NAME = stringPreferencesKey("user_name")
+        private val KEY_USER_NIM = stringPreferencesKey("user_nim")
+        private val KEY_USER_EMAIL = stringPreferencesKey("user_email")
+        private val KEY_USER_ROLE = stringPreferencesKey("user_role")
+    }
+
+    val sessionFlow: Flow<UserSession> = context.dataStore.data.map { prefs ->
+        UserSession(
+            accessToken = prefs[KEY_ACCESS_TOKEN],
+            refreshToken = prefs[KEY_REFRESH_TOKEN],
+            userId = prefs[KEY_USER_ID],
+            name = prefs[KEY_USER_NAME],
+            nim = prefs[KEY_USER_NIM],
+            email = prefs[KEY_USER_EMAIL],
+            role = prefs[KEY_USER_ROLE]
+        )
+    }
