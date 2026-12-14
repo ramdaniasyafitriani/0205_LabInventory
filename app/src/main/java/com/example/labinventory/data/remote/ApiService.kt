@@ -92,3 +92,45 @@ interface ApiService {
 
     @DELETE("equipments/{id}")
     suspend fun deleteEquipment(@Path("id") id: Int): ApiResponse<Any?>
+
+    // --- Borrowings ---
+    @GET("borrowings")
+    suspend fun getBorrowings(
+        @Query("search") search: String? = null,
+        @Query("status") status: String? = null
+    ): ApiResponse<List<BorrowingDto>>
+
+    @GET("borrowings/{id}")
+    suspend fun getBorrowingDetail(@Path("id") id: Int): ApiResponse<BorrowingDto>
+
+    @POST("borrowings")
+    suspend fun createBorrowing(@Body body: CreateBorrowingRequest): ApiResponse<BorrowingDto>
+
+    @PUT("borrowings/{id}")
+    suspend fun updateBorrowing(
+        @Path("id") id: Int,
+        @Body body: UpdateBorrowingRequest
+    ): ApiResponse<BorrowingDto>
+
+    @PUT("borrowings/{id}/verify")
+    suspend fun verifyBorrowing(
+        @Path("id") id: Int,
+        @Body body: VerifyBorrowingRequest
+    ): ApiResponse<BorrowingDto>
+
+    @Multipart
+    @POST("borrowings/{id}/photo")
+    suspend fun uploadBorrowPhoto(
+        @Path("id") id: Int,
+        @Part photo: MultipartBody.Part
+    ): ApiResponse<BorrowingDto>
+
+    @Multipart
+    @PUT("borrowings/{id}/return")
+    suspend fun uploadReturnPhoto(
+        @Path("id") id: Int,
+        @Part photo: MultipartBody.Part
+    ): ApiResponse<BorrowingDto>
+
+    @DELETE("borrowings/{id}")
+    suspend fun deleteBorrowingHistory(@Path("id") id: Int): ApiResponse<Any?>
