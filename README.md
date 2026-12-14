@@ -96,3 +96,18 @@ Belum ada progres.
 - **Aktivitas:** Memisahkan repository menjadi dua: `0205_LabInventory` (aplikasi Android) dan `0205_API_LabInventory` (backend REST API), lalu mengunggah kode backend ke repository API.
 - **Output:** Dua repository terpisah (mobile dan API).
 - **Status:** Selesai.
+
+### 📅 Minggu ke-6
+
+**Senin, 14 Desember 2026**
+
+- **Aktivitas (Android):** Implementasi lapisan data (`data/`) pada aplikasi Android untuk integrasi dengan REST API dan pengelolaan sesi:
+  - **Local:** `TokenDataStore` untuk menyimpan access token dan refresh token secara lokal menggunakan Preferences DataStore.
+  - **Remote:**
+    - `ApiModels` — model data (request dan response) untuk komunikasi dengan API.
+    - `ApiService` — definisi endpoint REST API menggunakan Retrofit.
+    - `AuthInterceptor` — menyisipkan token JWT (header Authorization Bearer) pada setiap request.
+    - `TokenAuthenticator` — menangani token kedaluwarsa dengan memperbarui token menggunakan refresh token.
+    - `NetworkModule` — konfigurasi Retrofit dan OkHttp (interceptor dan authenticator).
+- **Output:** Lapisan data jaringan dan penyimpanan token (autentikasi JWT) pada aplikasi Android.
+- **Status:** Dalam pengerjaan.
