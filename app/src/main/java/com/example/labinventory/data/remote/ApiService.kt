@@ -134,3 +134,17 @@ interface ApiService {
 
     @DELETE("borrowings/{id}")
     suspend fun deleteBorrowingHistory(@Path("id") id: Int): ApiResponse<Any?>
+
+    // --- Notifications ---
+    @GET("notifications")
+    suspend fun getNotifications(@Query("search") search: String? = null): ApiResponse<NotificationListData>
+
+    @PATCH("notifications/{id}")
+    suspend fun markNotificationRead(
+        @Path("id") id: Int,
+        @Body body: MarkReadRequest
+    ): ApiResponse<NotificationItemDto>
+
+    @DELETE("notifications/{id}")
+    suspend fun deleteNotification(@Path("id") id: Int): ApiResponse<Any?>
+}
