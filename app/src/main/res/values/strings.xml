@@ -1,3 +1,7 @@
 <resources>
-    <string name="app_name">labInventory</string>
+    <string name="app_name">LabInventory</string>
+    <string name="login_title">Masuk</string>
+    <string name="register_title">Daftar Akun Mahasiswa</string>
+    <string name="cancel">Batal</string>
+    <string name="save">Simpan</string>
 </resources>
