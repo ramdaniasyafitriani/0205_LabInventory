@@ -78,3 +78,46 @@ data class EquipmentDto(
     @SerializedName("photo_path") val photoPath: String? = null,
     @SerializedName("created_at") val createdAt: String? = null
 )
+
+// --- Borrowing ---
+data class CreateBorrowingRequest(
+    @SerializedName("equipment_id") val equipmentId: Int,
+    @SerializedName("quantity") val quantity: Int,
+    @SerializedName("borrow_date") val borrowDate: String,
+    @SerializedName("return_date") val returnDate: String,
+    @SerializedName("purpose") val purpose: String? = null
+)
+
+data class UpdateBorrowingRequest(
+    @SerializedName("quantity") val quantity: Int? = null,
+    @SerializedName("return_date") val returnDate: String? = null,
+    @SerializedName("purpose") val purpose: String? = null,
+    @SerializedName("status") val status: String? = null
+)
+
+data class VerifyBorrowingRequest(
+    @SerializedName("action") val action: String, // "APPROVE" atau "REJECT"
+    @SerializedName("rejection_reason") val rejectionReason: String? = null
+)
+
+data class BorrowingDto(
+    @SerializedName("id") val id: Int,
+    @SerializedName("user_id") val userId: Int,
+    @SerializedName("borrower_name") val borrowerName: String? = null,
+    @SerializedName("borrower_nim") val borrowerNim: String? = null,
+    @SerializedName("equipment_id") val equipmentId: Int,
+    @SerializedName("equipment_name") val equipmentName: String? = null,
+    @SerializedName("equipment_photo") val equipmentPhoto: String? = null,
+    @SerializedName("admin_id") val adminId: Int? = null,
+    @SerializedName("admin_name") val adminName: String? = null,
+    @SerializedName("quantity") val quantity: Int = 1,
+    @SerializedName("borrow_date") val borrowDate: String,
+    @SerializedName("return_date") val returnDate: String,
+    @SerializedName("actual_return_date") val actualReturnDate: String? = null,
+    @SerializedName("purpose") val purpose: String? = null,
+    @SerializedName("status") val status: String = "PENDING",
+    @SerializedName("rejection_reason") val rejectionReason: String? = null,
+    @SerializedName("photo_borrow_path") val photoBorrowPath: String? = null,
+    @SerializedName("photo_return_path") val photoReturnPath: String? = null,
+    @SerializedName("created_at") val createdAt: String? = null
+)
