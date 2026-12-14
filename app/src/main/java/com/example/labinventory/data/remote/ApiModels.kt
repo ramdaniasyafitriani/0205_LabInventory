@@ -63,3 +63,18 @@ data class CategoryDto(
     @SerializedName("total_equipments") val totalEquipments: Int = 0,
     @SerializedName("created_at") val createdAt: String? = null
 )
+
+// --- Equipment ---
+data class EquipmentDto(
+    @SerializedName("id") val id: Int,
+    @SerializedName("category_id") val categoryId: Int,
+    @SerializedName("category_name") val categoryName: String? = null,
+    @SerializedName("name") val name: String,
+    @SerializedName("serial_number") val serialNumber: String? = null,
+    @SerializedName("description") val description: String? = null,
+    @SerializedName("total_stock") val totalStock: Int = 0,
+    @SerializedName("available_stock") val availableStock: Int = 0,
+    @SerializedName("condition") val condition: String = "Baik",
+    @SerializedName("photo_path") val photoPath: String? = null,
+    @SerializedName("created_at") val createdAt: String? = null
+)
