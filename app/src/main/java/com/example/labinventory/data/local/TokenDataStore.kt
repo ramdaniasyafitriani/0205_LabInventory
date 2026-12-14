@@ -49,3 +49,27 @@ class TokenDataStore(private val context: Context) {
             role = prefs[KEY_USER_ROLE]
         )
     }
+
+    suspend fun getAccessToken(): String? = context.dataStore.data.first()[KEY_ACCESS_TOKEN]
+
+    suspend fun getRefreshToken(): String? = context.dataStore.data.first()[KEY_REFRESH_TOKEN]
+
+    suspend fun saveAuthSession(
+        accessToken: String,
+        refreshToken: String,
+        userId: Int,
+        name: String,
+        nim: String?,
+        email: String,
+        role: String
+    ) {
+        context.dataStore.edit { prefs ->
+            prefs[KEY_ACCESS_TOKEN] = accessToken
+            prefs[KEY_REFRESH_TOKEN] = refreshToken
+            prefs[KEY_USER_ID] = userId
+            prefs[KEY_USER_NAME] = name
+            if (nim != null) prefs[KEY_USER_NIM] = nim else prefs.remove(KEY_USER_NIM)
+            prefs[KEY_USER_EMAIL] = email
+            prefs[KEY_USER_ROLE] = role
+        }
+    }
