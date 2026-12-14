@@ -121,3 +121,24 @@ data class BorrowingDto(
     @SerializedName("photo_return_path") val photoReturnPath: String? = null,
     @SerializedName("created_at") val createdAt: String? = null
 )
+
+// --- Notification ---
+data class NotificationItemDto(
+    @SerializedName("id") val id: Int,
+    @SerializedName("user_id") val userId: Int,
+    @SerializedName("borrowing_id") val borrowingId: Int? = null,
+    @SerializedName("title") val title: String,
+    @SerializedName("message") val message: String,
+    @SerializedName("type") val type: String,
+    @SerializedName("is_read") val isRead: Boolean = false,
+    @SerializedName("created_at") val createdAt: String? = null
+)
+
+data class NotificationListData(
+    @SerializedName("unread_count") val unreadCount: Int = 0,
+    @SerializedName("items") val items: List<NotificationItemDto> = emptyList()
+)
+
+data class MarkReadRequest(
+    @SerializedName("is_read") val isRead: Boolean = true
+)
