@@ -49,3 +49,17 @@ data class TokenPairData(
     @SerializedName("accessToken") val accessToken: String,
     @SerializedName("refreshToken") val refreshToken: String
 )
+
+// --- Category ---
+data class CategoryRequest(
+    @SerializedName("name") val name: String,
+    @SerializedName("description") val description: String? = null
+)
+
+data class CategoryDto(
+    @SerializedName("id") val id: Int,
+    @SerializedName("name") val name: String,
+    @SerializedName("description") val description: String? = null,
+    @SerializedName("total_equipments") val totalEquipments: Int = 0,
+    @SerializedName("created_at") val createdAt: String? = null
+)
