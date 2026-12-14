@@ -36,3 +36,19 @@ interface ApiService {
 
     @GET("auth/users")
     suspend fun listUsers(@Query("search") search: String? = null): ApiResponse<List<UserDto>>
+
+    // --- Categories ---
+    @GET("categories")
+    suspend fun getCategories(@Query("search") search: String? = null): ApiResponse<List<CategoryDto>>
+
+    @POST("categories")
+    suspend fun createCategory(@Body body: CategoryRequest): ApiResponse<CategoryDto>
+
+    @PUT("categories/{id}")
+    suspend fun updateCategory(
+        @Path("id") id: Int,
+        @Body body: CategoryRequest
+    ): ApiResponse<CategoryDto>
+
+    @DELETE("categories/{id}")
+    suspend fun deleteCategory(@Path("id") id: Int): ApiResponse<Any?>
