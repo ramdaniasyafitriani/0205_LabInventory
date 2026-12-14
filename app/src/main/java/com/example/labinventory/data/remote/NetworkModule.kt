@@ -33,3 +33,45 @@ object NetworkModule {
             else -> false
         }
     }
+
+    fun createApiService(tokenDataStore: TokenDataStore): ApiService {
+        val baseUrl = BuildConfig.BASE_URL
+        val logging = HttpLoggingInterceptor().apply {
+            level = if (BuildConfig.DEBUG) {
+                HttpLoggingInterceptor.Level.BODY
+            } else {
+                HttpLoggingInterceptor.Level.NONE
+            }
+        }
+
+        val client = OkHttpClient.Builder()
+            .addInterceptor(AuthInterceptor(tokenDataStore))
+            .authenticator(TokenAuthenticator(baseUrl, tokenDataStore))
+            .addInterceptor(logging)
+            .connectTimeout(20, TimeUnit.SECONDS)
+            .readTimeout(20, TimeUnit.SECONDS)
+            .writeTimeout(30, TimeUnit.SECONDS)
+            .build()
+
+        val gson = GsonBuilder()
+            .registerTypeAdapter(Boolean::class.java, lenientBooleanDeserializer)
+            .registerTypeAdapter(Boolean::class.javaPrimitiveType, lenientBooleanDeserializer)
+            .create()
+
+        return Retrofit.Builder()
+            .baseUrl(baseUrl)
+            .client(client)
+            .addConverterFactory(GsonConverterFactory.create(gson))
+            .build()
+            .create(ApiService::class.java)
+    }
+
+    fun toFullImageUrl(photoPath: String?): String? {
+        if (photoPath.isNullOrBlank()) return null
+        if (photoPath.startsWith("http://") || photoPath.startsWith("https://")) {
+            return photoPath
+        }
+        val cleanPath = if (photoPath.startsWith("/")) photoPath else "/$photoPath"
+        return "${BuildConfig.SERVER_URL.trimEnd('/')}$cleanPath"
+    }
+}
