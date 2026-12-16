@@ -319,3 +319,17 @@ class LabInventoryRepository(
     suspend fun deleteBorrowingHistory(id: Int): Result<Unit> {
         return safeCall { apiService.deleteBorrowingHistory(id) }.map { Unit }
     }
+
+    // --- Notifications ---
+    suspend fun getNotifications(search: String? = null): Result<NotificationListData> {
+        return safeCall { apiService.getNotifications(search?.takeIf { it.isNotBlank() }) }
+    }
+
+    suspend fun markNotificationRead(id: Int, isRead: Boolean = true): Result<NotificationItemDto> {
+        return safeCall { apiService.markNotificationRead(id, MarkReadRequest(isRead)) }
+    }
+
+    suspend fun deleteNotification(id: Int): Result<Unit> {
+        return safeCall { apiService.deleteNotification(id) }.map { Unit }
+    }
+}
