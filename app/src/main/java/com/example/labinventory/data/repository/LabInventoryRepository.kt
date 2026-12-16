@@ -148,3 +148,82 @@ class LabInventoryRepository(
     suspend fun deleteCategory(id: Int): Result<Unit> {
         return safeCall { apiService.deleteCategory(id) }.map { Unit }
     }
+
+    // --- Equipments ---
+    suspend fun getEquipments(search: String? = null, categoryId: Int? = null): Result<List<EquipmentDto>> {
+        return safeCall {
+            apiService.getEquipments(
+                search = search?.takeIf { it.isNotBlank() },
+                categoryId = categoryId?.takeIf { it > 0 }
+            )
+        }
+    }
+
+    suspend fun getEquipmentDetail(id: Int): Result<EquipmentDto> {
+        return safeCall { apiService.getEquipmentDetail(id) }
+    }
+
+    suspend fun createEquipment(
+        categoryId: Int,
+        name: String,
+        serialNumber: String?,
+        description: String?,
+        totalStock: Int,
+        availableStock: Int?,
+        condition: String,
+        photoFile: File? = null
+    ): Result<EquipmentDto> {
+        val photoPart: MultipartBody.Part? = photoFile?.let { file ->
+            val req = file.asRequestBody("image/jpeg".toMediaTypeOrNull())
+            MultipartBody.Part.createFormData("photo", file.name, req)
+        }
+        return safeCall {
+            apiService.createEquipment(
+                categoryId = textPart(categoryId.toString())!!,
+                name = textPart(name.trim())!!,
+                serialNumber = textPart(serialNumber?.trim()),
+                description = textPart(description?.trim()),
+                totalStock = textPart(totalStock.toString())!!,
+                availableStock = textPart(availableStock?.toString()),
+                condition = textPart(condition.trim())!!,
+                photo = photoPart
+            )
+        }
+    }
+
+    suspend fun updateEquipment(
+        id: Int,
+        categoryId: Int?,
+        name: String?,
+        serialNumber: String?,
+        description: String?,
+        totalStock: Int?,
+        availableStock: Int?,
+        condition: String?,
+        photoFile: File? = null
+    ): Result<EquipmentDto> {
+        val photoPart: MultipartBody.Part? = photoFile?.let { file ->
+            MultipartBody.Part.createFormData(
+                "photo",
+                file.name,
+                file.asRequestBody("image/jpeg".toMediaTypeOrNull())
+            )
+        }
+        return safeCall {
+            apiService.updateEquipment(
+                id = id,
+                categoryId = textPart(categoryId?.toString()),
+                name = textPart(name?.trim()),
+                serialNumber = textPart(serialNumber?.trim()),
+                description = textPart(description?.trim()),
+                totalStock = textPart(totalStock?.toString()),
+                availableStock = textPart(availableStock?.toString()),
+                condition = textPart(condition?.trim()),
+                photo = photoPart
+            )
+        }
+    }
+
+    suspend fun deleteEquipment(id: Int): Result<Unit> {
+        return safeCall { apiService.deleteEquipment(id) }.map { Unit }
+    }
