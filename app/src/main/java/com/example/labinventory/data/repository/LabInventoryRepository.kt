@@ -227,3 +227,95 @@ class LabInventoryRepository(
     suspend fun deleteEquipment(id: Int): Result<Unit> {
         return safeCall { apiService.deleteEquipment(id) }.map { Unit }
     }
+
+    // --- Borrowings ---
+    suspend fun getBorrowings(search: String? = null, status: String? = null): Result<List<BorrowingDto>> {
+        return safeCall {
+            apiService.getBorrowings(
+                search = search?.takeIf { it.isNotBlank() },
+                status = status?.takeIf { it.isNotBlank() && it != "ALL" }
+            )
+        }
+    }
+
+    suspend fun getBorrowingDetail(id: Int): Result<BorrowingDto> {
+        return safeCall { apiService.getBorrowingDetail(id) }
+    }
+
+    suspend fun createBorrowing(
+        equipmentId: Int,
+        quantity: Int,
+        borrowDate: String,
+        returnDate: String,
+        purpose: String?
+    ): Result<BorrowingDto> {
+        return safeCall {
+            apiService.createBorrowing(
+                CreateBorrowingRequest(
+                    equipmentId = equipmentId,
+                    quantity = quantity,
+                    borrowDate = borrowDate.trim(),
+                    returnDate = returnDate.trim(),
+                    purpose = purpose?.trim()
+                )
+            )
+        }
+    }
+
+    suspend fun updateBorrowing(
+        id: Int,
+        quantity: Int? = null,
+        returnDate: String? = null,
+        purpose: String? = null,
+        status: String? = null
+    ): Result<BorrowingDto> {
+        return safeCall {
+            apiService.updateBorrowing(
+                id = id,
+                body = UpdateBorrowingRequest(
+                    quantity = quantity,
+                    returnDate = returnDate?.trim(),
+                    purpose = purpose?.trim(),
+                    status = status
+                )
+            )
+        }
+    }
+
+    suspend fun verifyBorrowing(
+        id: Int,
+        action: String,
+        rejectionReason: String? = null
+    ): Result<BorrowingDto> {
+        return safeCall {
+            apiService.verifyBorrowing(
+                id = id,
+                body = VerifyBorrowingRequest(
+                    action = action.uppercase(),
+                    rejectionReason = rejectionReason?.trim()
+                )
+            )
+        }
+    }
+
+    suspend fun uploadBorrowPhoto(id: Int, photoFile: File): Result<BorrowingDto> {
+        val part = MultipartBody.Part.createFormData(
+            "photo",
+            photoFile.name,
+            photoFile.asRequestBody("image/jpeg".toMediaTypeOrNull())
+        )
+        return safeCall { apiService.uploadBorrowPhoto(id, part) }
+    }
+
+    suspend fun uploadReturnPhoto(id: Int, photoFile: File): Result<BorrowingDto> {
+        val part = MultipartBody.Part.createFormData(
+            "photo",
+            photoFile.name,
+            photoFile.asRequestBody("image/jpeg".toMediaTypeOrNull())
+        )
+        return safeCall { apiService.uploadReturnPhoto(id, part) }
+    }
+
+    suspend fun deleteBorrowingHistory(id: Int): Result<Unit> {
+        return safeCall { apiService.deleteBorrowingHistory(id) }.map { Unit }
+    }
