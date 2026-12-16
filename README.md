@@ -111,3 +111,10 @@ Belum ada progres.
     - `NetworkModule` — konfigurasi Retrofit dan OkHttp (interceptor dan authenticator).
 - **Output:** Lapisan data jaringan dan penyimpanan token (autentikasi JWT) pada aplikasi Android.
 - **Status:** Dalam pengerjaan.
+
+**Rabu, 16 Desember 2026**
+
+- **Aktivitas (Android):** Implementasi lapisan repository (`data/repository/`) pada aplikasi Android:
+  - `LabInventoryRepository` — perantara antara ViewModel dan sumber data (`ApiService` dan `TokenDataStore`) sesuai pola Repository pada arsitektur MVVM, sehingga logika akses data terpusat dan terpisah dari UI.
+- **Output:** Lapisan repository (`LabInventoryRepository`) sebagai penghubung ViewModel dengan REST API dan penyimpanan token.
+- **Status:** Dalam pengerjaan.
