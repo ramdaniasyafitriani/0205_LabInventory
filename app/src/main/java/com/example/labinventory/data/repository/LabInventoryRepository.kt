@@ -122,3 +122,29 @@ class LabInventoryRepository(
         res.getOrNull()?.let { tokenDataStore.updateUserProfile(it.name, it.nim) }
         return res
     }
+
+    // --- Categories ---
+    suspend fun getCategories(search: String? = null): Result<List<CategoryDto>> {
+        return safeCall { apiService.getCategories(search?.takeIf { it.isNotBlank() }) }
+    }
+
+    suspend fun createCategory(name: String, description: String?): Result<CategoryDto> {
+        return safeCall {
+            apiService.createCategory(
+                CategoryRequest(name = name.trim(), description = description?.trim())
+            )
+        }
+    }
+
+    suspend fun updateCategory(id: Int, name: String, description: String?): Result<CategoryDto> {
+        return safeCall {
+            apiService.updateCategory(
+                id = id,
+                body = CategoryRequest(name = name.trim(), description = description?.trim())
+            )
+        }
+    }
+
+    suspend fun deleteCategory(id: Int): Result<Unit> {
+        return safeCall { apiService.deleteCategory(id) }.map { Unit }
+    }
