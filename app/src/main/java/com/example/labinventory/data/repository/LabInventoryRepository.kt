@@ -67,4 +67,58 @@ class LabInventoryRepository(
             Result.failure(Exception(e.message ?: "Gagal terhubung ke server"))
         }
     }
-}
+
+    // --- Auth ---
+    suspend fun login(email: String, password: String): Result<LoginData> {
+        val result = safeCall { apiService.login(LoginRequest(email.trim(), password)) }
+        result.getOrNull()?.let { data ->
+            tokenDataStore.saveAuthSession(
+                accessToken = data.accessToken,
+                refreshToken = data.refreshToken,
+                userId = data.user.id,
+                name = data.user.name,
+                nim = data.user.nim,
+                email = data.user.email,
+                role = data.user.role
+            )
+        }
+        return result
+    }
+
+    suspend fun register(name: String, nim: String?, email: String, password: String): Result<UserDto> {
+        return safeCall {
+            apiService.register(
+                RegisterRequest(
+                    name = name.trim(),
+                    nim = nim?.trim()?.takeIf { it.isNotBlank() },
+                    email = email.trim(),
+                    password = password
+                )
+            )
+        }
+    }
+
+    suspend fun logout(): Result<Unit> {
+        val callResult = safeCall { apiService.logout() }.map { Unit }
+        tokenDataStore.clearSession()
+        return callResult
+    }
+
+    suspend fun getProfile(): Result<UserDto> {
+        val res = safeCall { apiService.getProfile() }
+        res.getOrNull()?.let { tokenDataStore.updateUserProfile(it.name, it.nim) }
+        return res
+    }
+
+    suspend fun updateProfile(name: String, nim: String?): Result<UserDto> {
+        val res = safeCall {
+            apiService.updateProfile(
+                UpdateProfileRequest(
+                    name = name.trim(),
+                    nim = nim?.trim()?.takeIf { it.isNotBlank() }
+                )
+            )
+        }
+        res.getOrNull()?.let { tokenDataStore.updateUserProfile(it.name, it.nim) }
+        return res
+    }
